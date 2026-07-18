@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Support Ticket Management System
 
-## Getting Started
+AI Practical Assessment — full-stack Support Ticket Management app built with **Next.js**, **Prisma**, and **SQLite**.
 
-First, run the development server:
+## Stack
+
+- **Frontend:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS
+- **Backend:** Next.js Route Handlers
+- **Database:** SQLite via Prisma ORM
+- **Validation:** Zod
+- **Tests:** Vitest (state-machine integration tests)
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+
+## Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment file
+cp .env.example .env
+
+# Run migrations and seed sample data
+npm run db:migrate
+npm run db:seed
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — you will be redirected to `/tickets`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run db:migrate` | Apply database migrations |
+| `npm run db:seed` | Seed sample users, tickets, comments |
+| `npm run db:reset` | Reset database and re-seed |
+| `npm test` | Run integration tests |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Features (Core)
 
-To learn more about Next.js, take a look at the following resources:
+- Create, list, view, and update support tickets
+- Add comments to tickets
+- Enforced ticket status state machine (backend + UI)
+- Keyword search and status filter
+- Backend validation with meaningful UI error states
+- Seeded users (no user-management UI required)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Status State Machine
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| From | Allowed transitions |
+|------|---------------------|
+| Open | In Progress, Cancelled |
+| In Progress | Resolved, Cancelled |
+| Resolved | Closed |
+| Closed | (terminal) |
+| Cancelled | (terminal) |
 
-## Deploy on Vercel
+Invalid transitions are rejected by the API with HTTP 400.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/api/tickets?search=&status=` | List tickets with search/filter |
+| POST | `/api/tickets` | Create ticket |
+| GET | `/api/tickets/:id` | Ticket detail with comments |
+| PATCH | `/api/tickets/:id` | Update ticket fields |
+| PATCH | `/api/tickets/:id/status` | Change status (state machine) |
+| POST | `/api/tickets/:id/comments` | Add comment |
+| GET | `/api/users` | List seeded users |
+
+## Project Structure
+
+```
+src/app/          # Next.js pages and API routes
+src/components/   # Shared UI components
+src/lib/          # Prisma client, validations, state machine
+prisma/           # Schema, migrations, seed
+database/         # Assessment database artifacts
+tests/            # Integration tests
+ai-prompts/       # AI prompt history
+tool-specific/    # Cursor workflow artifacts
+```
+
+## Assessment Artifacts
+
+This repository includes lifecycle documentation required by the AI Capability Exercise:
+
+- `tool-workflow.md` — AI workflow foundation
+- `requirements-analysis.md` — Requirement breakdown
+- `acceptance-criteria.md` — Checklist against Core criteria
+- `implementation-plan.md` — Build plan and milestones
+- `design-notes.md`, `api-contract.md`, `data-model.md`, `ui-flow.md`
+- `test-strategy.md`, `test-results.md`
+- `reflection.md`, `pr-description.md`
+- `ai-prompts/` — Prompt history by activity
+
+## Environment Variables
+
+```env
+DATABASE_URL="file:./dev.db"
+```
+
+Do not commit `.env` files. Use `.env.example` as a template.
