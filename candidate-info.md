@@ -1,14 +1,14 @@
 # Candidate Information
 
-**Name:** [Your Name]  
-**Role:** [Your Role]  
+**Name:** Suraj Negi
+**Role:** Senior Software Engineer
 **Primary Technology Stack:** Next.js, TypeScript, Prisma, SQLite  
 
 **Primary AI Tool Used:** Cursor  
 **Project Option Selected:** Support Ticket Management System (Core)  
 
-**Assessment Start Date:** [Date]  
-**Submission Date:** [Date]  
+**Assessment Start Date:** 15/07/2026 
+**Submission Date:** 18/07/2026  
 
 ## Project Summary
 
